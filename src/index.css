@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme {
+  --color-aurora-blue: #7DF9FF;
+  --color-cyber-violet: #9B5CFF;
+  --color-neon-pink: #FF4FD8;
+  --color-midnight-void: #070B14;
+  --color-glass-white: rgba(255, 255, 255, 0.65);
+  --color-glass-dark: rgba(7, 11, 20, 0.7);
+
+  --animate-aurora-flow: aurora 15s ease infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-ripple: ripple 0.6s linear;
+
+  @keyframes aurora {
+
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @keyframes ripple {
+    0% {
+      transform: scale(0);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(4);
+      opacity: 0;
+    }
+  }
+
+  --image-aurora-gradient: linear-gradient(135deg, #070B14 0%, #1a1f35 100%);
+}
+
+@layer base {
+  body {
+    background-color: var(--color-midnight-void);
+    color: white;
+    overflow-x: hidden;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(255, 255, 255, 0.2);
+    border-radius: 9999px;
+    transition: background-color 0.3s;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(255, 255, 255, 0.4);
+  }
+}
+
+@layer utilities {
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  }
+
+  .glass-card {
+    background-color: var(--color-glass-dark);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 10px rgba(125, 249, 255, 0.5);
+  }
+
+  .neon-border {
+    box-shadow: 0 0 15px rgba(155, 92, 255, 0.3);
+  }
+}
+
+/* Aurora Background Animation */
+.aurora-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  background: radial-gradient(circle at 50% 50%, rgba(125, 249, 255, 0.1), transparent 60%),
+    radial-gradient(circle at 100% 0%, rgba(155, 92, 255, 0.15), transparent 50%),
+    radial-gradient(circle at 0% 100%, rgba(255, 79, 216, 0.1), transparent 50%);
+  filter: blur(80px);
+  animation: --animate-aurora-flow;
+  pointer-events: none;
+}
